@@ -40,6 +40,28 @@ def api_post(path: str, json_data: dict):
         return None, f"Could not reach API at {API_URL}: {exc}"
 
 
+def _inject_dashboard_bg_logo() -> None:
+    """Render a subtle 🏦 background watermark only on the Dashboard Home view."""
+    svg_logo = (
+        "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'>"
+        "<text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' "
+        "font-size='130' opacity='0.06'>🏦</text></svg>"
+    )
+    encoded_svg = svg_logo.replace("#", "%23").replace("<", "%3C").replace(">", "%3E")
+    st.markdown(
+        f"""
+        <style>
+        [data-testid="stAppViewContainer"] > .main {{
+            background-image: url("data:image/svg+xml,{encoded_svg}");
+            background-repeat: repeat;
+            background-size: 240px 240px;
+        }}
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 st.title("🏦 Banking Transaction & Fraud Analytics Platform")
 st.markdown("Monitor real-time ACID fund transfers, evaluate fraud risks, and analyze customer behavior.")
 
@@ -51,6 +73,7 @@ choice = st.sidebar.selectbox(
 )
 
 if choice == "Dashboard Home":
+    _inject_dashboard_bg_logo()
     st.subheader("📊 System Overview")
     st.write(
         "Welcome to the platform dashboard. Use the sidebar to navigate through user creation, "
