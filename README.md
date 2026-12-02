@@ -78,24 +78,13 @@ The platform models a secure, multitier banking engine. Every incoming transacti
 * **Financial Integrity Metrics:** Zero-sum balance verification across accounts and 100% ACID compliance validation.
 
 ## Build and Run
-Clone and Setup Environment:
-``` text
-git clone https://github.com/lucy1055/Banking-Transaction-Fraud-Analytics-Platform.git
-cd banking-fraud-analytics
-pip install -r requirements.txt
+Open 1st terminal:
 ```
-## Initialize Database Schema
-```text
-psql -U postgres -d banking_db -f sql/schema.sql
+.\.venv\Scripts\python.exe -m streamlit run frontend\app.py
 ```
-## Run the FastAPI Backend
-```text
-uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
+Open another terminal:
 ```
-## Launch the Streamlit Analytics Dashboard
-```text
-cd frontend
-streamlit run app.py
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
 ```
 ## Project Goal
 The purpose of this project is to build deep practical intuition about backend engineering, financial data security, and the integration of machine learning into high-stakes, concurrent transaction systems.
