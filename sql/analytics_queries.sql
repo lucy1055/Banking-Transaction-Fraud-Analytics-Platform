@@ -1,9 +1,9 @@
 -- 1. Get total transaction volume per user
-SELECT u.full_name, COUNT(t.transaction_id) AS total_transactions, SUM(t.amount) AS total_amount_transferred
+SELECT u.user_id, u.full_name, COUNT(t.transaction_id) AS total_transactions, SUM(t.amount) AS total_amount_transferred
 FROM users u
 JOIN accounts a ON u.user_id = a.user_id
 JOIN transactions t ON a.account_id = t.sender_account_id
-GROUP BY u.full_name
+GROUP BY u.user_id, u.full_name
 ORDER BY total_amount_transferred DESC;
 
 -- 2. Find high-risk flagged transactions
@@ -16,4 +16,4 @@ WHERE f.is_fraudulent = TRUE;
 SELECT u.full_name, a.account_type, a.balance
 FROM users u
 JOIN accounts a ON u.user_id = a.user_id
-WHERE a.is_active = TRUE;ha complete 
+WHERE a.is_active = TRUE;

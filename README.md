@@ -37,10 +37,11 @@ banking-fraud-analytics/
 ├── frontend/                 # Interactive user interface
 │   └── app.py                # Streamlit dashboard application
 │
-├── ml_pipeline/              # Machine learning models & training scripts
+├── ML_pipeline/              # Machine learning models & training scripts
 │   ├── train_fraud.py        # Fraud detection model training
 │   ├── train_churn.py        # Customer churn prediction training
-│   └── model.pkl             # Serialized trained ML models
+│   ├── fraud_model.pkl       # Serialized fraud detection model
+│   └── churn_model.pkl       # Serialized churn prediction model
 │
 ├── sql/                      # Database schemas and analytical queries
 │   ├── schema.sql            # 3NF Database creation scripts
@@ -74,7 +75,7 @@ The platform models a secure, multitier banking engine. Every incoming transacti
 ## System & Analytical Metrics
 * **Database & API Performance:** Transaction Throughput (TPS), API Response Latency, and Concurrency Success Rate.
 * **ML Model Performance:** Precision, Recall, False Positive Rate, and Inference Execution Time.
-* **Financial Integrity Metrics:** Zero-sum balance verification across accounts and 100% ACID compliance compliance validation.
+* **Financial Integrity Metrics:** Zero-sum balance verification across accounts and 100% ACID compliance validation.
 
 ## Build and Run
 Clone and Setup Environment:
@@ -89,8 +90,7 @@ psql -U postgres -d banking_db -f sql/schema.sql
 ```
 ## Run the FastAPI Backend
 ```text
-cd backend
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
+uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
 ```
 ## Launch the Streamlit Analytics Dashboard
 ```text
